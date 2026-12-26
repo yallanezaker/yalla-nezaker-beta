@@ -924,7 +924,8 @@
     h += '<div class="accSec">عن ذاكر معي</div>';
     h += '<div class="accList">' +
       '<div class="accItem" onclick="YN.go(YN.plans)"><span class="accIc">' + ic('star', 15) + '</span><div><b>الباقات والاشتراك</b><small>النسخة المجانية والمدفوعة</small></div><span class="accChev">' + ic('chev', 15) + '</span></div>' +
-      '<div class="accItem" onclick="YN.go(YN.privacy)"><span class="accIc">' + ic('lock', 15) + '</span><div><b>سياسة الخصوصية</b><small>كيف نتعامل مع بياناتك</small></div><span class="accChev">' + ic('chev', 15) + '</span></div>' +
+      '<div class="accItem" onclick="window.open(\'privacy.html\',\'_blank\')"><span class="accIc">' + ic('lock', 15) + '</span><div><b>سياسة الخصوصية</b><small>الصفحة الكاملة</small></div><span class="accChev">' + ic('chev', 15) + '</span></div>' +
+      '<div class="accItem" onclick="window.open(\'terms.html\',\'_blank\')"><span class="accIc">' + ic('book', 15) + '</span><div><b>الشروط والأحكام</b><small>قواعد استخدام البرنامج</small></div><span class="accChev">' + ic('chev', 15) + '</span></div>' +
       '<div class="accItem" onclick="YN.go(YN.about)"><span class="accIc">' + ic('bulb', 15) + '</span><div><b>عن التطبيق</b><small>ذاكر معي — رفيقك في المذاكرة</small></div><span class="accChev">' + ic('chev', 15) + '</span></div></div>';
     h += '<div class="accStats"><div><b>' + doneN + '</b><small>درس خلصته</small></div><div><b>' + res.length + '</b><small>امتحان</small></div><div><b>' + pct + '%</b><small>المتوسط</small></div></div>';
     h += '<button class="btn gh" style="margin-top:14px" onclick="YN.logout()">تسجيل الخروج</button>';
@@ -1100,4 +1101,3 @@
       .observe(document.body, { childList: true, subtree: true });
     document.addEventListener('DOMContentLoaded', run);
   })();
-

@@ -54,6 +54,7 @@
     var bubble = esc(raw);
     var bubbleW = Math.min(230, 34 + bubble.length * 6.4);
     var flip = p.who === 'b';
+    var isAr = /[\u0600-\u06FF]/.test(raw);
     return '<svg class="cm-panel" viewBox="0 0 300 220" role="img" aria-label="' + esc(p.cap) + '">' +
       '<rect x="0" y="0" width="300" height="220" rx="16" fill="#F7FBF9"/>' +
       '<rect x="10" y="10" width="280" height="200" rx="12" fill="#fff" stroke="#DCEBE4"/>' +
@@ -61,7 +62,7 @@
       '<g transform="translate(' + (flip ? 20 : Math.max(18, 280 - bubbleW)) + ',26)">' +
       '<rect x="0" y="0" width="' + bubbleW + '" height="46" rx="12" fill="#EAF3F0" stroke="#CFE9DE"/>' +
       '<path d="' + (flip ? 'M' + (bubbleW - 18) + ' 46l8 12-20-12z' : 'M18 46l-8 12 20-12z') + '" fill="#EAF3F0" stroke="#CFE9DE"/>' +
-      '<text x="' + (flip ? (bubbleW - 12) : 12) + '" y="29" font-size="13" fill="#0F6E56" font-family="system-ui,sans-serif" direction="' + (flip ? 'rtl' : 'ltr') + '"' + (flip ? ' text-anchor="end"' : '') + '>' + bubble + '</text>' +
+      '<text x="' + (isAr ? (bubbleW - 12) : 12) + '" y="29" font-size="13" fill="#0F6E56" font-family="system-ui,sans-serif" direction="' + (isAr ? 'rtl' : 'ltr') + '"' + (isAr ? ' text-anchor="end"' : '') + '>' + bubble + '</text>' +
       '</g>' +
       '<text x="150" y="182" font-size="11.5" text-anchor="middle" fill="#5C6B72" font-family="system-ui,sans-serif">' + esc(p.cap).slice(0, 58) + '</text>' +
       '<text x="150" y="200" font-size="9" text-anchor="middle" fill="#9AA8A4" font-family="system-ui,sans-serif">' + n + '</text>' +

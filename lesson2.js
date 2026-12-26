@@ -116,7 +116,7 @@
     h += stars(i, j, k);
     /* كارت فيديو الدرس */
     if (_vs.length) {
-      h += '<button class="ls3-vid" onclick="YN.play(\'' + _vs[0].id + '\')"><span class="ls3-vid-i">' + ic('play', 20) + '</span>' +
+      h += '<button class="ls3-vid" onclick="YN.play(\'' + _vs[0].id + '\')"><span class="ls3-vid-i">' + ic('eye', 20) + '</span>' +
         '<span style="flex:1;text-align:right"><b>فيديو الدرس</b><small>' + _vs[0].len + ' · شرح كامل + حل أسئلة في الآخر</small></span>' +
         '<span class="ls3-vid-go">شاهد</span></button>';
     }
@@ -144,6 +144,7 @@
       tool('list', 'الشرح الكامل', 'كل الدرس بالتفصيل', 'blue', 'YN.lsDo(\'full\',' + i + ',' + j + ',' + k + ')') +
       tool('cards', 'كروت الحفظ', 'راجع بسرعة', 'lav', 'YN.lsDo(\'card\',' + i + ',' + j + ',' + k + ')') +
       tool('exam', 'امتحن نفسك', 'أسئلة الدرس', 'rose', 'YN.lsDo(\'quiz\',' + i + ',' + j + ',' + k + ')') +
+      (window.YN && YN.hasComic && YN.hasComic(i, j, k) ? tool('note', 'كوميك الملخص', 'الدرس في ٤ لوحات', 'lav', 'YN.comic(' + i + ',' + j + ',' + k + ')') : '') +
       '</div>';
     /* ركن ولي الأمر */
     h += '<div class="ls-parent" onclick="YN.lsParent(' + i + ',' + j + ',' + k + ')"><span class="ls-pico">' + ic('people', 18) + '</span>' +

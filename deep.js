@@ -67,7 +67,9 @@
   }
   YN.comic = function (i, j, k) {
     var key = i + '-' + j + '-' + k, d = DEEP[key];
-    if (!d || !d.comic) { toast('الكوميك لسه على الدرس التجريبي'); return; }
+    var C = window.COMICS || {};
+    if ((!d || !d.comic) && C[key]) { d = { title: C[key].title, comic: C[key] }; }
+    if (!d || !d.comic) { toast('الكوميك لسه مش جاهز للدرس ده'); return; }
     YN.go(function () {
       var h = top('كوميك الدرس', d.title + ' — ' + d.comic.title, 'YN.go(function(){YN.lesson(' + i + ',' + j + ',' + k + ')})');
       if (d.comic.art) {
@@ -100,4 +102,5 @@
     return true;
   };
   YN.hasDeep = function (i, j, k) { return !!DEEP[i + '-' + j + '-' + k]; };
+  YN.hasComic = function (i, j, k) { var key = i + '-' + j + '-' + k; return !!(DEEP[key] && DEEP[key].comic) || !!(window.COMICS && window.COMICS[key]); };
 })();

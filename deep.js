@@ -49,8 +49,10 @@
       '</g>';
   }
   function panelSVG(p, n) {
-    var bubble = esc(p.bubble);
-    var bubbleW = Math.min(230, 60 + bubble.length * 7.2);
+    var raw = String(p.bubble == null ? '' : p.bubble);
+    if (raw.length > 34) raw = raw.slice(0, 34).replace(/\s+\S*$/, '') + '…';
+    var bubble = esc(raw);
+    var bubbleW = Math.min(230, 34 + bubble.length * 6.4);
     var flip = p.who === 'b';
     return '<svg class="cm-panel" viewBox="0 0 300 220" role="img" aria-label="' + esc(p.cap) + '">' +
       '<rect x="0" y="0" width="300" height="220" rx="16" fill="#F7FBF9"/>' +

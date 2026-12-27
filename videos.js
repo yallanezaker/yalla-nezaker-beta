@@ -15,6 +15,7 @@ window.VIDS = [
     { id: 'yt-c-1-1', t: 'Lesson 1: Modern Periodic Table — الجدول الدوري الحديث', s: 'Chemistry · Lesson 1', src: 'yt:NDFBaLa9zLc', len: '17:24', s_i: 1, u: 0, l: 0 },
     { id: 'yt-d-1-1', t: 'الدرس 1: الإيمان بالله الواحد الأحد', s: 'التربية الدينية الإسلامية · Lesson 1', src: 'yt:0fF4caH4QyI', len: '17:21', s_i: 4, u: 0, l: 0 },
     { id: 'yt-d-1-2', t: 'الدرس 2: النظافة من الإيمان', s: 'التربية الدينية الإسلامية · Lesson 2', src: 'yt:KURAiR-cwbQ', len: '15:16', s_i: 4, u: 0, l: 1 },
+    { id: 'yt-d-1-3', t: 'الدرس 3: حكمة الرسول ﷺ ورحمته', s: 'التربية الدينية الإسلامية · Lesson 3', src: 'yt:KU-uUfusBZ0', len: '15:12', s_i: 4, u: 0, l: 2 },
     { id: 'bricks-en-p1', t: 'Types of Walls and Brick Bonds — Part 1', s: 'Plasterer and Drywall Installer · Lesson 6', src: 'videos/lesson-bricks-en-p1.mp4', len: '4:16', s_i: 2, u: 2, l: 9 },
     { id: 'bricks-en-p2', t: 'English and Flemish Bonds — Part 2', s: 'Plasterer and Drywall Installer · Lesson 6', src: 'videos/lesson-bricks-en-p2.mp4', len: '3:01', s_i: 2, u: 2, l: 12 },
     { id: 'bricks-en-p3', t: 'The Stack and Stretcher Bonds — Part 3', s: 'Plasterer and Drywall Installer · Lesson 6', src: 'videos/lesson-bricks-en-p3.mp4', len: '3:21', s_i: 2, u: 2, l: 10 },

@@ -70,13 +70,17 @@
     YN.go(function () {
       var h = top('كوميك الدرس', (String(d.comic.title).trim() === String(d.title).trim()) ? d.title : (d.title + ' — ' + d.comic.title), 'YN.go(function(){YN.lesson(' + i + ',' + j + ',' + k + ')})');
       var panels = (d.comic && d.comic.panels) || (C[key] && C[key].panels) || [];
+      var isDlg = !!(d.comic && d.comic.dlg) || !!(C[key] && C[key].dlg);
+      var arDlg = panels.some(function (p) { return /[\u0600-\u06FF]/.test(String(p.bubble || '')); });
+      var NAME = { a: arDlg ? 'عم صابر' : 'Saber', b: arDlg ? 'يوسف' : 'Youssef' };
+      var pn = panels.map(function (p) { return { who: p.who, bubble: p.bubble, cap: isDlg ? (NAME[p.who === 'b' ? 'b' : 'a']) : p.cap }; });
       if (CI[key] && panels.length) {
         h += '<div class="cm-shots">' + panels.map(function (p, n) {
           var who = p.who === 'b' ? 'b' : 'a';
           return '<figure class="cm-shot">' +
             '<img class="cm-img" src="img/comic/' + key + '/p' + (n + 1) + '.webp" width="760" height="428" loading="lazy" decoding="async" alt="' + esc(p.cap) + '">' +
-            '<div class="cm-bub cm-bub-' + who + '" dir="auto">' + esc(p.bubble) + '</div>' +
-            '<figcaption class="cm-ribbon">' + esc(p.cap) + '</figcaption>' +
+            '<div class="cm-bub cm-bub-' + who + '" dir="auto">' + (isDlg ? '<b class="cm-name">' + esc(pn[n].cap) + '</b>' : '') + '<span>' + esc(p.bubble) + '</span></div>' +
+            (isDlg ? '' : '<figcaption class="cm-ribbon">' + esc(p.cap) + '</figcaption>') +
             '</figure>';
         }).join('') + '</div>';
       } else if (d.comic.art) {
@@ -86,7 +90,7 @@
         }).join('') + '</div>';
         if (d.comic.formula) h += '<div class="cm-formula" dir="ltr">' + esc(d.comic.formula) + '</div>';
       } else {
-        h += '<div class="cm-wrap">' + panels.map(function (p, n) { return panelSVG(p, n + 1); }).join('') + '</div>';
+        h += '<div class="cm-wrap">' + pn.map(function (p, n) { return panelSVG(p, n + 1); }).join('') + '</div>';
       }
       h += '<div class="cm-note">اللوحات مرسومة ومحفوظة جوه البرنامج، وبتنزل أول مرة تفتح الدرس — بعد كده بتشتغل أوفلاين.</div>';
       h += '<button class="pr-btn" onclick="YN.go(function(){YN.lesson(' + i + ',' + j + ',' + k + ',\'شرح\')})">' + ic('book', 16) + ' اقرا الشرح التفصيلي</button></div>';

@@ -1643,6 +1643,7 @@ body{background:#F5F9FC}
 .cm-shot{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#f4ead4;box-shadow:0 6px 18px rgba(70,48,14,.18);border:1px solid #e3d3ab}
 .cm-img{display:block;width:100%;height:auto}
 .cm-bub{position:absolute;top:2.4%;max-width:45%;padding:7px 11px;border-radius:14px;background:rgba(255,251,240,.95);border:1px solid #d8c391;color:#43301a;font-size:clamp(11px,2.9vw,15px);line-height:1.5;text-align:start;box-shadow:0 2px 7px rgba(80,55,20,.2)}
+.cm-name{display:block;font-size:.74em;font-weight:800;color:#8a6a2f;margin-bottom:2px;letter-spacing:.2px}
 .cm-bub-a{right:3%}
 .cm-bub-b{left:3%}
 .cm-bub:after{content:'';position:absolute;bottom:-7px;width:0;height:0;border:7px solid transparent;border-top-color:rgba(255,251,240,.95)}

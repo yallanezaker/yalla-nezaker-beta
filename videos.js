@@ -13,6 +13,7 @@ window.VIDS = [
     { id: 'yt-m-3-3', t: 'Lesson 11: Multiplication and Conjugate — الضرب والمرافق', s: 'Pure Mathematics · Lesson 3', src: 'yt:Hkx6cF6c0W4', len: '18:28', s_i: 0, u: 2, l: 2 },
     { id: 'yt-m-3-4', t: 'Lesson 12: Types of Roots (Discriminant) — أنواع الجذور والمميز', s: 'Pure Mathematics · Lesson 4', src: 'yt:tk0TuF2zd-o', len: '17:03', s_i: 0, u: 2, l: 3 },
     { id: 'yt-c-1-1', t: 'Lesson 1: Modern Periodic Table — الجدول الدوري الحديث', s: 'Chemistry · Lesson 1', src: 'yt:NDFBaLa9zLc', len: '17:24', s_i: 1, u: 0, l: 0 },
+    { id: 'yt-d-1-1', t: 'الدرس 1: الإيمان بالله الواحد الأحد', s: 'التربية الدينية الإسلامية · Lesson 1', src: 'yt:0fF4caH4QyI', len: '17:21', s_i: 4, u: 0, l: 0 },
     { id: 'bricks-en-p1', t: 'Types of Walls and Brick Bonds — Part 1', s: 'Plasterer and Drywall Installer · Lesson 6', src: 'videos/lesson-bricks-en-p1.mp4', len: '4:16', s_i: 2, u: 2, l: 9 },
     { id: 'bricks-en-p2', t: 'English and Flemish Bonds — Part 2', s: 'Plasterer and Drywall Installer · Lesson 6', src: 'videos/lesson-bricks-en-p2.mp4', len: '3:01', s_i: 2, u: 2, l: 12 },
     { id: 'bricks-en-p3', t: 'The Stack and Stretcher Bonds — Part 3', s: 'Plasterer and Drywall Installer · Lesson 6', src: 'videos/lesson-bricks-en-p3.mp4', len: '3:21', s_i: 2, u: 2, l: 10 },

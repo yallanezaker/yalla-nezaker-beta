@@ -29,7 +29,7 @@
 <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore-compat.js"></script>
-<script src="../curriculum.js"></script>
+<script src="curriculum.js"></script>
 <script>
 var ADMINS=['yalla.nezaker.app@gmail.com','yousefsayed1422011@gmail.com','nabieh822006@gmail.com'];
 var FBC={apiKey:'AIzaSyBU-yVhdMtaXyos7CqLsp30CWb3JODPIZI',authDomain:'yalla-nezaker.firebaseapp.com',projectId:'yalla-nezaker'};
@@ -43,14 +43,14 @@ function lessonName(key){
     return (s.ar||s.n)+' · '+(l&&l[0]?l[0]:('درس '+(k+1)));
   }catch(e){ return 'درس '+key; }
 }
-function qLabel(key, qmap){
+function qLabel(key, qmap, labels){
   var p=String(key).split('-'), i=+p[0], j=+p[1], k=+p[2], h=p[3];
   var base=lessonName(i+'-'+j+'-'+k);
-  var q=(qmap[i+'-'+j+'-'+k]||{})[h];
+  var q=(qmap[i+'-'+j+'-'+k]||{})[h] || (labels&&labels[h]) || '';
   return base+(q? ' — '+q : '');
 }
 
-function render(opens, wrongs, qmap, users){
+function render(opens, wrongs, qmap, users, labels){
   var O=Object.keys(opens).map(function(k){return {k:k,n:opens[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,20);
   var W=Object.keys(wrongs).map(function(k){return {k:k,n:wrongs[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,20);
   var maxO=O.length?O[0].n:1, maxW=W.length?W[0].n:1;
@@ -61,7 +61,7 @@ function render(opens, wrongs, qmap, users){
   }).join('')+'</tbody></table>' : '<p class="muted">لسه مفيش بيانات كفاية.</p>';
   h+='<h2 style="margin-top:18px">أكتر الأسئلة اللي بتتغلط</h2>';
   h+=W.length? '<table><thead><tr><th>السؤال</th><th>غلطات</th><th></th></tr></thead><tbody>'+W.map(function(x){
-    return '<tr><td dir="auto">'+esc(qLabel(x.k,qmap))+'</td><td class="n">'+x.n+'</td><td style="width:34%"><div class="bar" style="width:'+Math.round(x.n/maxW*100)+'%"></div></td></tr>';
+    return '<tr><td dir="auto">'+esc(qLabel(x.k,qmap,labels))+'</td><td class="n">'+x.n+'</td><td style="width:34%"><div class="bar" style="width:'+Math.round(x.n/maxW*100)+'%"></div></td></tr>';
   }).join('')+'</tbody></table>' : '<p class="muted">لسه مفيش بيانات كفاية.</p>';
   APP.innerHTML=h;
 }
@@ -69,12 +69,13 @@ function render(opens, wrongs, qmap, users){
 function load(){
   APP.innerHTML='بتحميل…';
   db.collection('progress').get().then(function(snap){
-    var opens={}, wrongs={}, qmap={}, users=0;
+    var opens={}, wrongs={}, qmap={}, labels={}, users=0;
     snap.docs.forEach(function(d){
       var st=(d.data()||{}).stats; if(!st) return; users++;
-      var o=st.opens||{}, w=st.wrong||{};
+      var o=st.opens||{}, w=st.wrong||{}, qq=st.q||{};
       Object.keys(o).forEach(function(k){ opens[k]=(opens[k]||0)+(+o[k]||0); });
       Object.keys(w).forEach(function(k){ wrongs[k]=(wrongs[k]||0)+(+w[k]||0); });
+      Object.keys(qq).forEach(function(k){ if(!labels[k]) labels[k]=qq[k]; });
     });
     /* نربط أكواد الأسئلة بنصها من منهج التطبيق */
     if(window.S){
@@ -84,7 +85,7 @@ function load(){
         qmap[i+'-'+j+'-'+k]=m;
       }
     }
-    render(opens,wrongs,qmap,users);
+    render(opens,wrongs,qmap,users,labels);
   }).catch(function(e){ APP.innerHTML='<div style="color:#C0265C">مش قادر أقرا البيانات: '+esc((e&&e.code)||e)+'</div>'; });
 }
 function hash(t){var h=5381,i;t=String(t||'').slice(0,160);for(i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36);}

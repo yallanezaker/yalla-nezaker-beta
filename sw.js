@@ -4,9 +4,10 @@
    2) الـ HTML بيتجيب من الشبكة الأول (عشان أي تحديث يبان فورًا)، والكاش احتياطي.
    3) لو الشبكة فشلت في ملف JS/CSS بنرجّع خطأ شبكة — عمرنا ما نرجّع HTML مكان سكريبت.
    4) فشل أي ملف في التحميل المبدئي مش بيمنع باقي الملفات. */
-var C = 'yn-v2-72';
+var C = 'yn-v2-73';
+var IMG = 'yn-img-1';
 var SHELL = ['./', 'index.html', 'app.css', 'curriculum.js', 'videos.js', 'follow.js', 'app.js', 'strings.js', 'card.js', 'lesson2.js', 'games.js', 'home2.js', 'library.js', 'bag.js', 'tools.js', 'faheem.js', 'rooms.js', 'manifest.webmanifest',
-  'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/pdf-lib.min.js','rev.js','comp.js','lang.js','lab.js','conv.js','deep.js', 'vendor/firebase/f8app.js', 'vendor/firebase/f8auth.js', 'vendor/firebase/f8store.js', 'cloud2.js', 'features.js', 'i18n.js', 'fonts/sans-arabic.woff2', 'fonts/sans-latin.woff2'];
+  'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/pdf-lib.min.js','rev.js','comp.js','lang.js','lab.js','conv.js','deep.js', 'comicimg.js', 'vendor/firebase/f8app.js', 'vendor/firebase/f8auth.js', 'vendor/firebase/f8store.js', 'cloud2.js', 'features.js', 'i18n.js', 'fonts/sans-arabic.woff2', 'fonts/sans-latin.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) {
@@ -20,7 +21,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== C; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) { return k !== C && k !== IMG; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -46,6 +47,20 @@ self.addEventListener('fetch', function (e) {
       return r;
     }).catch(function () {
       return caches.match('index.html', { ignoreSearch: true }).then(function (r) { return r || caches.match('./'); });
+    }));
+    return;
+  }
+
+  /* لوحات الكوميك: كاش مستقل، بيتحمّل أول مرة بس */
+  if (u.indexOf('/img/comic/') >= 0) {
+    e.respondWith(caches.open(IMG).then(function (c) {
+      return c.match(req).then(function (hit) {
+        if (hit) return hit;
+        return fetch(req).then(function (r) {
+          if (r && r.ok && same) c.put(req, r.clone());
+          return r;
+        }).catch(function () { return new Response('', { status: 504, statusText: 'offline' }); });
+      });
     }));
     return;
   }

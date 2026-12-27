@@ -29,12 +29,6 @@
     ],
     comic: {
       title: 'The lesson in 4 panels',
-      art: [
-        { img: 'img/comic/0-0-0/p1.webp', w: 760, h: 265, cap: 'A ratio compares two quantities of the same kind.', ar: 'النسبة بتقارن كميتين من نفس النوع.' },
-        { img: 'img/comic/0-0-0/p2.webp', w: 760, h: 382, cap: 'Balance 12 blocks against 18 blocks.', ar: 'الميزان: 12 مكعب مقابل 18 مكعب.' },
-        { img: 'img/comic/0-0-0/p3.webp', w: 760, h: 405, cap: 'Divide both sides by 6: 2 blocks against 3.', ar: 'نقسم الطرفين على 6: 2 مقابل 3 — نفس النسبة.' },
-        { img: 'img/comic/0-0-0/p4.webp', w: 760, h: 407, cap: 'Cross multiply, solve for x, then check.', ar: 'اضرب الطرفين في الوسطين، طلّع x، وتأكد من إجابتك.' }
-      ],
       formula: 'a/b = c/d  ⇒  ad = bc'
     }  };
 
@@ -70,21 +64,31 @@
   }
   YN.comic = function (i, j, k) {
     var key = i + '-' + j + '-' + k, d = DEEP[key];
-    var C = window.COMICS || {};
+    var C = window.COMICS || {}, CI = window.COMIC_IMG || {};
     if ((!d || !d.comic) && C[key]) { d = { title: C[key].title, comic: C[key] }; }
     if (!d || !d.comic) { toast('الكوميك لسه مش جاهز للدرس ده'); return; }
     YN.go(function () {
       var h = top('كوميك الدرس', (String(d.comic.title).trim() === String(d.title).trim()) ? d.title : (d.title + ' — ' + d.comic.title), 'YN.go(function(){YN.lesson(' + i + ',' + j + ',' + k + ')})');
-      if (d.comic.art) {
+      var panels = (d.comic.panels || []);
+      if (CI[key] && panels.length) {
+        h += '<div class="cm-shots">' + panels.map(function (p, n) {
+          var who = p.who === 'b' ? 'b' : 'a';
+          return '<figure class="cm-shot">' +
+            '<img class="cm-img" src="img/comic/' + key + '/p' + (n + 1) + '.webp" width="760" height="428" loading="lazy" decoding="async" alt="' + esc(p.cap) + '">' +
+            '<div class="cm-bub cm-bub-' + who + '" dir="auto">' + esc(p.bubble) + '</div>' +
+            '<figcaption class="cm-ribbon">' + esc(p.cap) + '</figcaption>' +
+            '</figure>';
+        }).join('') + '</div>';
+      } else if (d.comic.art) {
         h += '<div class="cm-art">' + d.comic.art.map(function (a, n) {
           return '<figure class="cm-fig"><img src="' + a.img + '" width="' + a.w + '" height="' + a.h + '" loading="lazy" alt="' + esc(a.cap) + '">' +
             '<figcaption><b>' + (n + 1) + '</b><span class="cm-cap"><i dir="ltr">' + esc(a.cap) + '</i>' + (a.ar ? '<em>' + esc(a.ar) + '</em>' : '') + '</span></figcaption></figure>';
         }).join('') + '</div>';
         if (d.comic.formula) h += '<div class="cm-formula" dir="ltr">' + esc(d.comic.formula) + '</div>';
       } else {
-        h += '<div class="cm-wrap">' + d.comic.panels.map(function (p, n) { return panelSVG(p, n + 1); }).join('') + '</div>';
+        h += '<div class="cm-wrap">' + panels.map(function (p, n) { return panelSVG(p, n + 1); }).join('') + '</div>';
       }
-      h += '<div class="cm-note">الرسومات متولدة بـ Gemini على حسابك، ومضغوطة ومحمّلة من ملفات البرنامج — بتشتغل أوفلاين وحجمها 9 كيلوبايت.</div>';
+      h += '<div class="cm-note">اللوحات مرسومة ومحفوظة جوه البرنامج، وبتنزل أول مرة تفتح الدرس — بعد كده بتشتغل أوفلاين.</div>';
       h += '<button class="pr-btn" onclick="YN.go(function(){YN.lesson(' + i + ',' + j + ',' + k + ',\'شرح\')})">' + ic('book', 16) + ' اقرا الشرح التفصيلي</button></div>';
       APP.innerHTML = h; window.scrollTo(0, 0);
     });

@@ -69,7 +69,7 @@
     if (!d || !d.comic) { toast('الكوميك لسه مش جاهز للدرس ده'); return; }
     YN.go(function () {
       var h = top('كوميك الدرس', (String(d.comic.title).trim() === String(d.title).trim()) ? d.title : (d.title + ' — ' + d.comic.title), 'YN.go(function(){YN.lesson(' + i + ',' + j + ',' + k + ')})');
-      var panels = (d.comic.panels || []);
+      var panels = (d.comic && d.comic.panels) || (C[key] && C[key].panels) || [];
       if (CI[key] && panels.length) {
         h += '<div class="cm-shots">' + panels.map(function (p, n) {
           var who = p.who === 'b' ? 'b' : 'a';

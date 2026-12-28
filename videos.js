@@ -210,4 +210,5 @@ window.VIDS = [
     { id: 'yt-c-1-6', t: 'الدرس 6: تصنيف المحاليل حسب كمية المذاب | الكيمياء', s: 'Chemistry · Lesson 6', src: 'yt:JYD2_LYxaPA', len: '14:16', s_i: 1, u: 1, l: 1 },
     { id: 'yt-c-1-7', t: 'الدرس 7: الأحماض والقواعد | الكيمياء', s: 'Chemistry · Lesson 7', src: 'yt:Chh3_117BeM', len: '13:51', s_i: 1, u: 1, l: 2 },
     { id: 'yt-i-1-7', t: 'الدرس 7: كلمات المرور والمصادقة — Passwords and Authentication | ICT', s: 'ICT · Lesson 7', src: 'yt:P3_x3oKtrpw', len: '15:02', s_i: 7, u: 2, l: 1 },
+    { id: 'yt-i-1-8', t: 'الدرس 8: الاحتيال والوصول غير المصرح به وسياسة الأمن — Fraud and Security Policy | ICT', s: 'ICT · Lesson 8', src: 'yt:QRkpwJAHvOc', len: '15:51', s_i: 7, u: 2, l: 2 },
   ];

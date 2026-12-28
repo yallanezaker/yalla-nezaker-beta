@@ -202,4 +202,7 @@ window.VIDS = [
     { id: 'nat4-1', t: 'زكي نجيب محمود', s: 'التربية الوطنية · الفصل الرابع', src: 'videos/lesson-NAT4_1.mp4', len: '2:50', s_i: 6, u: 3, l: 0 },
     { id: 'nat4-2', t: 'علي مصطفى مشرفة', s: 'التربية الوطنية · الفصل الرابع', src: 'videos/lesson-NAT4_2.mp4', len: '2:37', s_i: 6, u: 3, l: 1 },
     { id: 'nat4-3', t: 'سميرة موسى', s: 'التربية الوطنية · الفصل الرابع', src: 'videos/lesson-NAT4_3.mp4', len: '2:30', s_i: 6, u: 3, l: 2 },
+    { id: 'yt-c-1-2', t: 'Lesson 2: Ionization Potential | Chemistry', s: 'Chemistry · Lesson 2', src: 'yt:hSOh4VmF3lo', len: '15:59', s_i: 1, u: 0, l: 1 },
+    { id: 'yt-c-1-3', t: 'Lesson 3: Metals and Non-metals | Chemistry', s: 'Chemistry · Lesson 3', src: 'yt:tOLVNsYnxU8', len: '16:17', s_i: 1, u: 0, l: 2 },
+    { id: 'yt-c-1-4', t: 'Lesson 4: Oxidation Numbers | Chemistry', s: 'Chemistry · Lesson 4', src: 'yt:lQhfBlyQp8E', len: '14:23', s_i: 1, u: 0, l: 3 },
   ];

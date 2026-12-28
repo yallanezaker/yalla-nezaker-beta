@@ -207,4 +207,5 @@ window.VIDS = [
     { id: 'yt-c-1-4', t: 'Lesson 4: Oxidation Numbers | Chemistry', s: 'Chemistry · Lesson 4', src: 'yt:lQhfBlyQp8E', len: '14:23', s_i: 1, u: 0, l: 3 },
     { id: 'yt-c-1-5', t: 'الدرس 5: المحاليل | الكيمياء', s: 'Chemistry · Lesson 5', src: 'yt:aO0hhd3dlRk', len: '14:35', s_i: 1, u: 1, l: 0 },
     { id: 'yt-i-1-6', t: 'الدرس 6: أمن المعلومات وتهديداته — Information Security and Threats | ICT', s: 'ICT · Lesson 6', src: 'yt:rJZza1IKja4', len: '15:05', s_i: 7, u: 2, l: 0 },
+    { id: 'yt-c-1-6', t: 'الدرس 6: تصنيف المحاليل حسب كمية المذاب | الكيمياء', s: 'Chemistry · Lesson 6', src: 'yt:JYD2_LYxaPA', len: '14:16', s_i: 1, u: 1, l: 1 },
   ];

@@ -15,7 +15,7 @@ window.VIDS = [
     { id: 'yt-m-2-3', t: 'Lesson 8: Sector and Segment — القطاع والقطعة', s: 'Pure Mathematics · Lesson 3', src: 'yt:p_4lTMtjua8', len: '19:35', s_i: 0, u: 1, l: 2 },
     { id: 'yt-m-3-1', t: 'Lesson 9: Complex Numbers — الأعداد المركبة', s: 'Pure Mathematics · Lesson 1', src: 'yt:gqN4p_c5yM0', len: '19:33', s_i: 0, u: 2, l: 0 },
     { id: 'yt-m-3-2', t: 'Lesson 10: Addition and Subtraction — الجمع والطرح', s: 'Pure Mathematics · Lesson 2', src: 'yt:CCUbjM-S3TQ', len: '18:54', s_i: 0, u: 2, l: 1 },
-    { id: 'yt-m-3-3', t: 'Lesson 11: Multiplication and Conjugate — الضرب والمرافق', s: 'Pure Mathematics · Lesson 3', src: 'yt:Hkx6cF6c0W4', len: '18:28', s_i: 0, u: 2, l: 2 },
+    { id: 'yt-m-3-3', t: 'Lesson 11: Multiplication and Conjugate | Pure Mathematics', s: 'Pure Mathematics · Lesson 3', src: 'yt:G2f-ABDTVlM', len: '18:28', s_i: 0, u: 2, l: 2 },
     { id: 'yt-m-3-4', t: 'Lesson 12: Types of Roots (Discriminant) — أنواع الجذور والمميز', s: 'Pure Mathematics · Lesson 4', src: 'yt:tk0TuF2zd-o', len: '17:03', s_i: 0, u: 2, l: 3 },
     { id: 'yt-c-1-1', t: 'Lesson 1: Modern Periodic Table | Chemistry', s: 'Chemistry · Lesson 1', src: 'yt:GEmVETrLALQ', len: '16:50', s_i: 1, u: 0, l: 0 },
     { id: 'yt-d-1-1', t: 'الدرس 1: الإيمان بالله الواحد الأحد', s: 'التربية الدينية الإسلامية · Lesson 1', src: 'yt:0fF4caH4QyI', len: '17:21', s_i: 4, u: 0, l: 0 },

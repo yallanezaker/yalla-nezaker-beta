@@ -211,6 +211,13 @@ window.VIDS = [
     { id: 'yt-c-1-7', t: 'Lesson 7: Acids and Bases | Chemistry', s: 'Chemistry · Lesson 7', src: 'yt:m8YOJ98wM7c', len: '12:56', s_i: 1, u: 1, l: 2 },
     { id: 'yt-c-1-8', t: 'Lesson 8: Classification of Acids and Bases | Chemistry', s: 'Chemistry · Lesson 8', src: 'yt:aRYRCxZ3wSA', len: '12:33', s_i: 1, u: 1, l: 3 },
     { id: 'yt-c-1-9', t: 'Lesson 9: Ionic and Covalent Bonds | Chemistry', s: 'Chemistry · Lesson 9', src: 'yt:jV9IAffszX4', len: '13:02', s_i: 1, u: 2, l: 0 },
+    { id: 'yt-c-1-10', t: 'Lesson 10: Theories of the Covalent Bond | Chemistry', s: 'Chemistry · Lesson 10', src: 'yt:43JlPinGybs', len: '11:38', s_i: 1, u: 2, l: 1 },
+    { id: 'yt-c-1-11', t: 'Lesson 11: Coordinate, Hydrogen and Metallic Bonds | Chemistry', s: 'Chemistry · Lesson 11', src: 'yt:r4Nm90aOCC4', len: '11:45', s_i: 1, u: 2, l: 2 },
+    { id: 'yt-c-1-12', t: 'Lesson 12: The Galvanic Cell | Chemistry', s: 'Chemistry · Lesson 12', src: 'yt:LpdLEJZVoDg', len: '10:58', s_i: 1, u: 3, l: 0 },
+    { id: 'yt-c-1-13', t: 'Lesson 13: Electrode Potential Series | Chemistry', s: 'Chemistry · Lesson 13', src: 'yt:SBcNZJqbZ0c', len: '11:02', s_i: 1, u: 3, l: 1 },
+    { id: 'yt-c-1-14', t: 'Lesson 14: Corrosion of Metals | Chemistry', s: 'Chemistry · Lesson 14', src: 'yt:m6edlENODzI', len: '13:49', s_i: 1, u: 3, l: 2 },
+    { id: 'yt-c-1-15', t: 'Lesson 15: The Electrolytic Cell | Chemistry', s: 'Chemistry · Lesson 15', src: 'yt:yaJDJgbvKrs', len: '12:14', s_i: 1, u: 3, l: 3 },
+    { id: 'yt-c-1-16', t: 'Lesson 16: Applications of Electrolysis | Chemistry', s: 'Chemistry · Lesson 16', src: 'yt:lQDZb49NLuw', len: '11:15', s_i: 1, u: 3, l: 4 },
     { id: 'yt-i-1-7', t: 'الدرس 7: كلمات المرور والمصادقة — Passwords and Authentication | ICT', s: 'ICT · Lesson 7', src: 'yt:P3_x3oKtrpw', len: '15:02', s_i: 7, u: 2, l: 1 },
     { id: 'yt-i-1-8', t: 'الدرس 8: الاحتيال والوصول غير المصرح به وسياسة الأمن — Fraud and Security Policy | ICT', s: 'ICT · Lesson 8', src: 'yt:QRkpwJAHvOc', len: '15:51', s_i: 7, u: 2, l: 2 },
   ];

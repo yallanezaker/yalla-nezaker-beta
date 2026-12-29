@@ -6,6 +6,7 @@ window.VIDS = [
     { id: 'yt-m-1-5', t: 'Lesson 5: Similarity of Triangles — تشابه المثلثات', s: 'Pure Mathematics · Lesson 5', src: 'yt:8wkW0ekiR5A', len: '19:07', s_i: 0, u: 0, l: 4 },
     { id: 'yt-m-2-1', t: 'Lesson 6: Directed Angle — الزاوية الموجهة', s: 'Pure Mathematics · Lesson 1', src: 'yt:u4VAPJkxgso', len: '20:01', s_i: 0, u: 1, l: 0 },
     { id: 'yt-a-1-1', t: 'الدرس 1: أسس النجاح في الحياة', s: 'اللغة العربية · Lesson 1', src: 'yt:MEeD1B-Awvo', len: '19:40', s_i: 5, u: 0, l: 0 },
+    { id: 'yt-a-1-2', t: 'الدرس 2: التعليم والعلم والتنمية البشرية', s: 'اللغة العربية · Lesson 2', src: 'yt:mdH5zpwTKeY', len: '15:45', s_i: 5, u: 0, l: 1 },
     { id: 'yt-m-2-2', t: 'Lesson 7: Degree and Radian — الدرجة والراديان', s: 'Pure Mathematics · Lesson 2', src: 'yt:HzxMQTT9GWk', len: '19:09', s_i: 0, u: 1, l: 1 },
     { id: 'yt-m-2-3', t: 'Lesson 8: Sector and Segment — القطاع والقطعة', s: 'Pure Mathematics · Lesson 3', src: 'yt:p_4lTMtjua8', len: '19:35', s_i: 0, u: 1, l: 2 },
     { id: 'yt-m-3-1', t: 'Lesson 9: Complex Numbers — الأعداد المركبة', s: 'Pure Mathematics · Lesson 1', src: 'yt:gqN4p_c5yM0', len: '19:33', s_i: 0, u: 2, l: 0 },

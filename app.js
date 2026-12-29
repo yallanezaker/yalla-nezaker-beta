@@ -10,6 +10,52 @@
   function JS(k, d) { try { var v = JSON.parse(LS(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function toast(m) { var t = document.getElementById('toast'); if (!t) return; t.textContent = m; t.className = 'toast on'; clearTimeout(toast._t); toast._t = setTimeout(function () { t.className = 'toast'; }, 2200); }
+  /* ===== تطبيع عربي للبحث ===== */
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[\u0649\u064A]/g, '\u064A')
+      .replace(/\u0624/g, '\u0648')
+      .replace(/\u0626/g, '\u064A')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 1776); })
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .replace(/^\s+|\s+$/g, '');
+  }
+  /* ===== نسخ حقيقي ===== */
+  function copyText(txt) {
+    txt = String(txt == null ? '' : txt);
+    function legacy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+        var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+      } catch (e) { return false; }
+    }
+    function done() { toast('اتنسخ ✓'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { if (legacy()) done(); else prompt('انسخ النص:', txt); });
+    } else if (legacy()) done(); else prompt('انسخ النص:', txt);
+  }
+  /* ===== مشاركة حقيقية ===== */
+  function shareLink(title, text, url) {
+    url = url || (location.origin + location.pathname);
+    var payload = { title: title || 'ذاكر معي', text: text || title || 'ذاكر معي', url: url };
+    if (navigator.share) {
+      try {
+        navigator.share(payload).catch(function (e) {
+          if (e && (e.name === 'AbortError' || e.name === 'NotAllowedError')) return;
+          copyText(payload.text + '\n' + url);
+        });
+        return;
+      } catch (e) { }
+    }
+    copyText(payload.text + '\n' + url);
+  }
   function clean(h) { return String(h == null ? '' : h).replace(/^\s+/, ''); }
   function plain(h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
   var IC = {
@@ -729,7 +775,7 @@
   function c2act(a) {
     var sh = document.getElementById('c2sh'); if (sh) sh.remove();
     if (a === 'delete') { if (!confirm('حذف الكارت؟ بيتمسح من كل الأجهزة ومفيش رجوع.')) return; toast('الكارت اتمسح'); ST.c2 = null; return home(); }
-    if (a === 'share') { toast('اتنسخ لينك الكارت ✓'); return; }
+    if (a === 'share') { var _l = lesson(ST.i, ST.j, ST.k), _t = _l ? plain(_l[0]) : ''; shareLink('ذاكر معي' + (_t ? ' · ' + _t : ''), 'شوف الدرس ده في ذاكر معي' + (_t ? ': ' + _t : ''), location.origin + location.pathname); return; }
     if (a === 'move') { toast('اختار الدرس اللي تنقله'); return; }
     toast('شكراً، هنتأكد من الكارت');
   }
@@ -963,6 +1009,10 @@
       ]],
       ['التطبيق والحساب', [
         ['user', 'التطبيق والمساعدة', 'الدليل والجولة التعريفية والمشاركة', 'help'],
+        ['bulb', 'الأسئلة الشائعة', 'إجابات سريعة لأكتر اللي بيتسأل', 'faq'],
+        ['flag', 'بلّغ عن مشكلة', 'ابعتلنا اللي حصل في التطبيق', 'report'],
+        ['timer', 'الإشعارات', 'تذكير يومي بالمذاكرة', 'notif'],
+        ['star', 'اللغة', (typeof YN.lang === 'function' && YN.lang() === 'en') ? 'English' : 'عربي', 'lang'],
         ['lock', 'الأمان والنسخ الاحتياطي', 'البصمة وربط جوجل ونسخة على درايف', 'backup']
       ]]
     ];
@@ -979,6 +1029,11 @@
   function setRow(k) {
     if (k === 'theme') { toast('الوضع الفاتح هو الوحيد المتاح حالياً'); return; }
     if (k === 'help') { return about(); }
+    if (k === 'faq' && YN.faq) { return YN.faq(); }
+    if (k === 'report' && YN.report) { return YN.report(); }
+    if (k === 'notif' && YN.notif) { return YN.notif(); }
+    if (k === 'lang' && YN.setLang) { YN.setLang(YN.lang() === 'en' ? 'ar' : 'en'); toast(YN.lang() === 'en' ? 'English' : 'عربي'); return settings(); }
+    if (k === 'tour' && YN.tour) { return YN.tour(0); }
     if (k === 'backup') { toast('النسخة الاحتياطية بتحصل تلقائياً على الجهاز'); return; }
     var v = prompt('اكتب القيمة:', (JS('v2_set', {}) || {})[k] || '');
     if (v == null) return;
@@ -1056,7 +1111,7 @@
   function b3peel() { if (window.BRICK3D) BRICK3D.peel(); }
   function b3reset() { if (window.BRICK3D) BRICK3D.reset(); }
 
-  window.YN = { fitNav: fitNav, navHtml: navHtml, go: go, settings: settings, setRow: setRow, googleLink: googleLink, googleSignIn: googleSignIn, brick3d: brick3d, b3bond: b3bond, b3peel: b3peel, b3reset: b3reset, openInChrome: openInChrome, deleteAccount: deleteAccount, plans: plans, c2write: c2write, c2check: c2check, c2quiz: c2quiz, c2ans: c2ans, c2next: c2next, c2back: c2back, card2: card2, c2edit: c2edit, c2flag: c2flag, c2more2: c2more2, c2ask: c2ask, c2sheet: c2sheet, c2act: c2act, afterLogin: afterLogin, home: home, hSearch: hSearch, hAddExam: hAddExam, examClose: examClose, examAdd: examAdd, tasks: tasks, logFile: logFile, planOpen: planOpen, planClose: planClose, planAdd: planAdd, timelineCard: timelineCard, login: login, doLogin: doLogin, guest: guest, read: read, account: account, rename: rename, about: about, clearData: clearData, logout: logout, examPick: examPick, examUnits: examUnits, examStart: examStart, pickAnswer: pickAnswer, submitExam: submitExam, subjects: subjects, subject: subject, lesson: lessonScreen, finish: finish, cardScreen: cardScreen, cardStep: cardStep, flag: flag, correct: correct, studio: studio, play: play, answer: answer, card: cardScreen };
+  window.YN = { norm: norm, copyText: copyText, shareLink: shareLink, fitNav: fitNav, navHtml: navHtml, go: go, settings: settings, setRow: setRow, googleLink: googleLink, googleSignIn: googleSignIn, brick3d: brick3d, b3bond: b3bond, b3peel: b3peel, b3reset: b3reset, openInChrome: openInChrome, deleteAccount: deleteAccount, plans: plans, c2write: c2write, c2check: c2check, c2quiz: c2quiz, c2ans: c2ans, c2next: c2next, c2back: c2back, card2: card2, c2edit: c2edit, c2flag: c2flag, c2more2: c2more2, c2ask: c2ask, c2sheet: c2sheet, c2act: c2act, afterLogin: afterLogin, home: home, hSearch: hSearch, hAddExam: hAddExam, examClose: examClose, examAdd: examAdd, tasks: tasks, logFile: logFile, planOpen: planOpen, planClose: planClose, planAdd: planAdd, timelineCard: timelineCard, login: login, doLogin: doLogin, guest: guest, read: read, account: account, rename: rename, about: about, clearData: clearData, logout: logout, examPick: examPick, examUnits: examUnits, examStart: examStart, pickAnswer: pickAnswer, submitExam: submitExam, subjects: subjects, subject: subject, lesson: lessonScreen, finish: finish, cardScreen: cardScreen, cardStep: cardStep, flag: flag, correct: correct, studio: studio, play: play, answer: answer, card: cardScreen };
   if (LS('v2_user')) { home(); if (window.maybeFollow) window.maybeFollow(); } else login();
   fbWatch();
 })();

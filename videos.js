@@ -9,6 +9,7 @@ window.VIDS = [
     { id: 'yt-a-1-2', t: 'الدرس 2: التعليم والعلم والتنمية البشرية', s: 'اللغة العربية · Lesson 2', src: 'yt:mdH5zpwTKeY', len: '15:45', s_i: 5, u: 0, l: 1 },
     { id: 'yt-a-1-3', t: 'الدرس 3: التواصل الإنساني', s: 'اللغة العربية · Lesson 3', src: 'yt:8kIZebHENGc', len: '14:47', s_i: 5, u: 0, l: 2 },
     { id: 'yt-a-1-4', t: 'الدرس 4: وصية أم لابنتها (نثر)', s: 'اللغة العربية · Lesson 4', src: 'yt:o32drm0t1Ak', len: '12:15', s_i: 5, u: 1, l: 0 },
+    { id: 'yt-a-1-5', t: 'الدرس 5: في الحكمة (لبيد بن ربيعة)', s: 'اللغة العربية · Lesson 5', src: 'yt:HhysxMokiSY', len: '12:13', s_i: 5, u: 1, l: 1 },
     { id: 'yt-m-2-2', t: 'Lesson 7: Degree and Radian — الدرجة والراديان', s: 'Pure Mathematics · Lesson 2', src: 'yt:HzxMQTT9GWk', len: '19:09', s_i: 0, u: 1, l: 1 },
     { id: 'yt-m-2-3', t: 'Lesson 8: Sector and Segment — القطاع والقطعة', s: 'Pure Mathematics · Lesson 3', src: 'yt:p_4lTMtjua8', len: '19:35', s_i: 0, u: 1, l: 2 },
     { id: 'yt-m-3-1', t: 'Lesson 9: Complex Numbers — الأعداد المركبة', s: 'Pure Mathematics · Lesson 1', src: 'yt:gqN4p_c5yM0', len: '19:33', s_i: 0, u: 2, l: 0 },

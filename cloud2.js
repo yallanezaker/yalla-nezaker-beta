@@ -87,7 +87,7 @@
         return userRef().set({
           v: 1, name: name, email: email, photo: photo,
           provider: (u.providerData && u.providerData[0] && u.providerData[0].providerId) || 'google.com',
-          createdAt: Date.now(), status: 'approved', pendingReview: true, banned: false, vip: '', badge: '',
+          createdAt: Date.now(), status: 'approved', pendingReview: false, banned: false, vip: '', badge: '',
           doneCount: countForDoc(), lastSeen: srv(), updatedAt: Date.now(), _srv: srv()
         }).then(function () { return { status: 'approved', banned: false }; });
       });

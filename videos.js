@@ -5,7 +5,7 @@ window.VIDS = [
     { id: 'yt-m-1-4', t: 'Lesson 4: Similarity of Polygons — تشابه المضلعات', s: 'Pure Mathematics · Lesson 4', src: 'yt:Kx03Z_J21aY', len: '19:14', s_i: 0, u: 0, l: 3 },
     { id: 'yt-m-1-5', t: 'Lesson 5: Similarity of Triangles — تشابه المثلثات', s: 'Pure Mathematics · Lesson 5', src: 'yt:8wkW0ekiR5A', len: '19:07', s_i: 0, u: 0, l: 4 },
     { id: 'yt-m-2-1', t: 'Lesson 6: Directed Angle — الزاوية الموجهة', s: 'Pure Mathematics · Lesson 1', src: 'yt:u4VAPJkxgso', len: '20:01', s_i: 0, u: 1, l: 0 },
-    { id: 'yt-a-1-1', t: 'الدرس 1: أسس النجاح في الحياة', s: 'اللغة العربية · Lesson 1', src: 'yt:MEeD1B-Awvo', len: '19:40', s_i: 5, u: 0, l: 0 },
+    { id: 'yt-a-1-1', t: 'الدرس 1: أسس النجاح في الحياة', s: 'اللغة العربية · Lesson 1', src: 'yt:XehnY0AyGWI', len: '10:30', s_i: 5, u: 0, l: 0 },
     { id: 'yt-a-1-2', t: 'الدرس 2: التعليم والعلم والتنمية البشرية', s: 'اللغة العربية · Lesson 2', src: 'yt:mdH5zpwTKeY', len: '15:45', s_i: 5, u: 0, l: 1 },
     { id: 'yt-a-1-3', t: 'الدرس 3: التواصل الإنساني', s: 'اللغة العربية · Lesson 3', src: 'yt:8kIZebHENGc', len: '14:47', s_i: 5, u: 0, l: 2 },
     { id: 'yt-a-1-4', t: 'الدرس 4: وصية أم لابنتها (نثر)', s: 'اللغة العربية · Lesson 4', src: 'yt:o32drm0t1Ak', len: '12:15', s_i: 5, u: 1, l: 0 },

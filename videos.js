@@ -12,7 +12,7 @@ window.VIDS = [
     { id: 'yt-m-3-2', t: 'Lesson 10: Addition and Subtraction — الجمع والطرح', s: 'Pure Mathematics · Lesson 2', src: 'yt:CCUbjM-S3TQ', len: '18:54', s_i: 0, u: 2, l: 1 },
     { id: 'yt-m-3-3', t: 'Lesson 11: Multiplication and Conjugate — الضرب والمرافق', s: 'Pure Mathematics · Lesson 3', src: 'yt:Hkx6cF6c0W4', len: '18:28', s_i: 0, u: 2, l: 2 },
     { id: 'yt-m-3-4', t: 'Lesson 12: Types of Roots (Discriminant) — أنواع الجذور والمميز', s: 'Pure Mathematics · Lesson 4', src: 'yt:tk0TuF2zd-o', len: '17:03', s_i: 0, u: 2, l: 3 },
-    { id: 'yt-c-1-1', t: 'Lesson 1: Modern Periodic Table — الجدول الدوري الحديث', s: 'Chemistry · Lesson 1', src: 'yt:NDFBaLa9zLc', len: '17:24', s_i: 1, u: 0, l: 0 },
+    { id: 'yt-c-1-1', t: 'Lesson 1: Modern Periodic Table | Chemistry', s: 'Chemistry · Lesson 1', src: 'yt:GEmVETrLALQ', len: '16:50', s_i: 1, u: 0, l: 0 },
     { id: 'yt-d-1-1', t: 'الدرس 1: الإيمان بالله الواحد الأحد', s: 'التربية الدينية الإسلامية · Lesson 1', src: 'yt:0fF4caH4QyI', len: '17:21', s_i: 4, u: 0, l: 0 },
     { id: 'yt-d-1-2', t: 'الدرس 2: النظافة من الإيمان', s: 'التربية الدينية الإسلامية · Lesson 2', src: 'yt:KURAiR-cwbQ', len: '15:16', s_i: 4, u: 0, l: 1 },
     { id: 'yt-d-1-3', t: 'الدرس 3: حكمة الرسول ﷺ ورحمته', s: 'التربية الدينية الإسلامية · Lesson 3', src: 'yt:KU-uUfusBZ0', len: '15:12', s_i: 4, u: 0, l: 2 },
@@ -209,6 +209,8 @@ window.VIDS = [
     { id: 'yt-i-1-6', t: 'الدرس 6: أمن المعلومات وتهديداته — Information Security and Threats | ICT', s: 'ICT · Lesson 6', src: 'yt:rJZza1IKja4', len: '15:05', s_i: 7, u: 2, l: 0 },
     { id: 'yt-c-1-6', t: 'Lesson 6: Classification by Amount of Solute | Chemistry', s: 'Chemistry · Lesson 6', src: 'yt:79cVR7UpfrY', len: '14:16', s_i: 1, u: 1, l: 1 },
     { id: 'yt-c-1-7', t: 'Lesson 7: Acids and Bases | Chemistry', s: 'Chemistry · Lesson 7', src: 'yt:m8YOJ98wM7c', len: '12:56', s_i: 1, u: 1, l: 2 },
+    { id: 'yt-c-1-8', t: 'Lesson 8: Classification of Acids and Bases | Chemistry', s: 'Chemistry · Lesson 8', src: 'yt:aRYRCxZ3wSA', len: '12:33', s_i: 1, u: 1, l: 3 },
+    { id: 'yt-c-1-9', t: 'Lesson 9: Ionic and Covalent Bonds | Chemistry', s: 'Chemistry · Lesson 9', src: 'yt:jV9IAffszX4', len: '13:02', s_i: 1, u: 2, l: 0 },
     { id: 'yt-i-1-7', t: 'الدرس 7: كلمات المرور والمصادقة — Passwords and Authentication | ICT', s: 'ICT · Lesson 7', src: 'yt:P3_x3oKtrpw', len: '15:02', s_i: 7, u: 2, l: 1 },
     { id: 'yt-i-1-8', t: 'الدرس 8: الاحتيال والوصول غير المصرح به وسياسة الأمن — Fraud and Security Policy | ICT', s: 'ICT · Lesson 8', src: 'yt:QRkpwJAHvOc', len: '15:51', s_i: 7, u: 2, l: 2 },
   ];

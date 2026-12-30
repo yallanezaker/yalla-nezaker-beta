@@ -224,5 +224,5 @@ window.VIDS = [
     { id: 'yt-c-1-15', t: 'Lesson 15: The Electrolytic Cell | Chemistry', s: 'Chemistry · Lesson 15', src: 'yt:yaJDJgbvKrs', len: '12:14', s_i: 1, u: 3, l: 3 },
     { id: 'yt-c-1-16', t: 'Lesson 16: Applications of Electrolysis | Chemistry', s: 'Chemistry · Lesson 16', src: 'yt:lQDZb49NLuw', len: '11:15', s_i: 1, u: 3, l: 4 },
     { id: 'yt-i-1-7', t: 'الدرس 7: كلمات المرور والمصادقة — Passwords and Authentication | ICT', s: 'ICT · Lesson 7', src: 'yt:s8QUBV-yJhc', len: '14:53', s_i: 7, u: 2, l: 1 },
-    { id: 'yt-i-1-8', t: 'الدرس 8: الاحتيال والوصول غير المصرح به وسياسة الأمن — Fraud and Security Policy | ICT', s: 'ICT · Lesson 8', src: 'yt:QRkpwJAHvOc', len: '15:51', s_i: 7, u: 2, l: 2 },
+    { id: 'yt-i-1-8', t: 'الدرس 8: الاحتيال والوصول غير المصرح به وسياسة الأمن — Fraud and Security Policy | ICT', s: 'ICT · Lesson 8', src: 'yt:iHHHjSJ0a9Q', len: '13:26', s_i: 7, u: 2, l: 2 },
   ];

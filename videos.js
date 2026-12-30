@@ -211,7 +211,7 @@ window.VIDS = [
     { id: 'yt-c-1-3', t: 'Lesson 3: Metals and Non-metals | Chemistry', s: 'Chemistry · Lesson 3', src: 'yt:6kLkz3Qme_Y', len: '15:58', s_i: 1, u: 0, l: 2 },
     { id: 'yt-c-1-4', t: 'Lesson 4: Oxidation Numbers | Chemistry', s: 'Chemistry · Lesson 4', src: 'yt:fMkqe9l4rvY', len: '14:23', s_i: 1, u: 0, l: 3 },
     { id: 'yt-c-1-5', t: 'Lesson 5: The Solutions | Chemistry', s: 'Chemistry · Lesson 5', src: 'yt:QpSs9oUiK6Y', len: '14:35', s_i: 1, u: 1, l: 0 },
-    { id: 'yt-i-1-6', t: 'الدرس 6: أمن المعلومات وتهديداته — Information Security and Threats | ICT', s: 'ICT · Lesson 6', src: 'yt:rJZza1IKja4', len: '15:05', s_i: 7, u: 2, l: 0 },
+    { id: 'yt-i-1-6', t: 'الدرس 6: أمن المعلومات وتهديداته — Information Security and Threats | ICT', s: 'ICT · Lesson 6', src: 'yt:HkE9J7tKZDc', len: '15:09', s_i: 7, u: 2, l: 0 },
     { id: 'yt-c-1-6', t: 'Lesson 6: Classification by Amount of Solute | Chemistry', s: 'Chemistry · Lesson 6', src: 'yt:79cVR7UpfrY', len: '14:16', s_i: 1, u: 1, l: 1 },
     { id: 'yt-c-1-7', t: 'Lesson 7: Acids and Bases | Chemistry', s: 'Chemistry · Lesson 7', src: 'yt:m8YOJ98wM7c', len: '12:56', s_i: 1, u: 1, l: 2 },
     { id: 'yt-c-1-8', t: 'Lesson 8: Classification of Acids and Bases | Chemistry', s: 'Chemistry · Lesson 8', src: 'yt:aRYRCxZ3wSA', len: '12:33', s_i: 1, u: 1, l: 3 },

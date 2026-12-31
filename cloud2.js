@@ -98,6 +98,15 @@
       return progRef().get().then(function (snap) {
         if (!snap.exists) return false;
         var d = snap.data() || {}, st = d.st || {}, mine = tsMap(), changed = false;
+        /* ختم الجلسة: لو جهاز تاني عمل «خروج من كل الأجهزة» بعد جلستنا، نخرج هنا */
+        var srvSess = +d.sess || 0, locSess = +(LS('v2_sess') || 0);
+        if (srvSess && srvSess > locSess) {
+          LS('v2_sess', String(srvSess));
+          try { if (auth && auth.currentUser) auth.signOut().catch(function () { }); } catch (e) { }
+          LS('v2_user', ''); LS('v2_email', ''); LS('v2_photo', ''); LS('v2_uid', '');
+          try { if (window.YN && YN.login) YN.login(); } catch (e) { }
+          return false;
+        }
         KEYS.forEach(function (k) {
           var r = st[k];
           if (!r || r.v == null) return;
@@ -169,6 +178,7 @@
           if (res.banned) { paintGate('banned'); return; }
           if (res.status && res.status !== 'approved') { paintGate('pending'); return; }
           clearGate();
+          LS('v2_sess', String(Date.now()));
           return pull().then(function () { push(); });
         }).catch(function () { });
       });
@@ -176,6 +186,12 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     setTimeout(start, 2500);
+    /* ختم جلسة جديد: بيخرج الأجهزة التانية أول ما تفتح */
+    function markSessions(t) {
+      if (!db || !uid) return Promise.reject(new Error('no user'));
+      return progRef().set({ sess: +t || Date.now() }, { merge: true });
+    }
+
     function wipe() {
       if (!db || !uid || !auth || !auth.currentUser) return;
       try {
@@ -183,6 +199,6 @@
         userRef().update({ name: '', photo: '', doneCount: 0, updatedAt: Date.now() }).catch(function () { });
       } catch (e) { }
     }
-    window.YNCloud = { start: start, push: push, pull: pull, beat: beat, wipe: wipe, state: function () { return { uid: uid, db: !!db, lastOk: lastOk }; } };
+    window.YNCloud = { start: start, push: push, pull: pull, beat: beat, wipe: wipe, markSessions: markSessions, state: function () { return { uid: uid, db: !!db, lastOk: lastOk }; } };
   } catch (e) { /* لو حصل أي خطأ التطبيق يفضل شغال على localStorage */ }
 })();

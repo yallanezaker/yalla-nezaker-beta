@@ -975,6 +975,7 @@
       '<div class="accItem" onclick="YN.go(YN.about)"><span class="accIc">' + ic('bulb', 15) + '</span><div><b>عن التطبيق</b><small>ذاكر معي — رفيقك في المذاكرة</small></div><span class="accChev">' + ic('chev', 15) + '</span></div></div>';
     h += '<div class="accStats"><div><b>' + doneN + '</b><small>درس خلصته</small></div><div><b>' + res.length + '</b><small>امتحان</small></div><div><b>' + pct + '%</b><small>المتوسط</small></div></div>';
     h += '<button class="btn gh" style="margin-top:14px" onclick="YN.logout()">تسجيل الخروج</button>';
+    if (LS('v2_uid')) h += '<button class="btn gh" style="margin-top:8px" onclick="YN.logoutAll()">الخروج من كل الأجهزة</button>';
     h += '<div class="accDanger"><b>منطقة الخطر</b><small>حذف الحساب نهائي — حسابك وكل بياناتك بيتمسحوا ومالهمش رجوع.</small><button onclick="YN.deleteAccount()">حذف الحساب</button></div>';
     h += '</div>';
     APP.innerHTML = h; window.scrollTo(0, 0);
@@ -1050,6 +1051,24 @@
     localStorage.clear(); login();
   }
   function plans() { nav('home'); APP.innerHTML = '<div class="c2hdr"><span onclick="YN.go(YN.account)" style="cursor:pointer;color:#5C6B72">' + ic('back', 15) + '</span><i class="c2bar"></i><div class="c2path"><b>الباقات والاشتراك</b></div></div><div class="accBody"><div class="accCard"><b>النسخة المجانية</b><small>كل الدروس والفيديوهات والكارت والامتحانات — بدون مقابل.</small></div><div class="accCard" style="margin-top:10px"><b>النسخة المدفوعة</b><small>قيد التجهيز — هتعرف أول ما تفتح.</small></div></div>'; window.scrollTo(0, 0); }
+  /* خروج من كل الأجهزة: بنكتب ختم وقت في مستند التقدم، والأجهزة التانية بتخرج أول ما تفتح */
+  function logoutAll() {
+    var a = fbReady();
+    if (!a || !a.currentUser) { toast('محتاج تدخل بحساب جوجل الأول'); return; }
+    if (!confirm('هيتم تسجيل الخروج من كل الأجهزة التانية أول ما تفتح البرنامج.\n\nتكمل؟')) return;
+    var t = Date.now();
+    try { LS('v2_sess', String(t)); } catch (e) { }
+    function done() {
+      try { a.signOut().catch(function () { }); } catch (e) { }
+      LS('v2_user', ''); LS('v2_email', ''); LS('v2_photo', ''); LS('v2_uid', '');
+      toast('اتسجل الخروج من كل الأجهزة');
+      login();
+    }
+    try {
+      if (window.YNCloud && YNCloud.markSessions) { YNCloud.markSessions(t).then(done, done); return; }
+    } catch (e) { }
+    done();
+  }
   function logout() {
     if (!confirm('تسجيل الخروج؟ بيانات التقدّم هتفضل محفوظة على الجهاز.')) return;
     var a = fbReady(); if (a) { try { a.signOut().catch(function () { }); } catch (e) { } }
@@ -1112,7 +1131,7 @@
   function b3peel() { if (window.BRICK3D) BRICK3D.peel(); }
   function b3reset() { if (window.BRICK3D) BRICK3D.reset(); }
 
-  window.YN = { norm: norm, copyText: copyText, shareLink: shareLink, fitNav: fitNav, navHtml: navHtml, go: go, settings: settings, setRow: setRow, googleLink: googleLink, googleSignIn: googleSignIn, brick3d: brick3d, b3bond: b3bond, b3peel: b3peel, b3reset: b3reset, openInChrome: openInChrome, deleteAccount: deleteAccount, plans: plans, c2write: c2write, c2check: c2check, c2quiz: c2quiz, c2ans: c2ans, c2next: c2next, c2back: c2back, card2: card2, c2edit: c2edit, c2flag: c2flag, c2more2: c2more2, c2ask: c2ask, c2sheet: c2sheet, c2act: c2act, afterLogin: afterLogin, home: home, hSearch: hSearch, hAddExam: hAddExam, examClose: examClose, examAdd: examAdd, tasks: tasks, logFile: logFile, planOpen: planOpen, planClose: planClose, planAdd: planAdd, timelineCard: timelineCard, login: login, doLogin: doLogin, guest: guest, read: read, account: account, rename: rename, about: about, clearData: clearData, logout: logout, examPick: examPick, examUnits: examUnits, examStart: examStart, pickAnswer: pickAnswer, submitExam: submitExam, subjects: subjects, subject: subject, lesson: lessonScreen, finish: finish, cardScreen: cardScreen, cardStep: cardStep, flag: flag, correct: correct, studio: studio, play: play, answer: answer, card: cardScreen };
+  window.YN = { logoutAll: logoutAll, norm: norm, copyText: copyText, shareLink: shareLink, fitNav: fitNav, navHtml: navHtml, go: go, settings: settings, setRow: setRow, googleLink: googleLink, googleSignIn: googleSignIn, brick3d: brick3d, b3bond: b3bond, b3peel: b3peel, b3reset: b3reset, openInChrome: openInChrome, deleteAccount: deleteAccount, plans: plans, c2write: c2write, c2check: c2check, c2quiz: c2quiz, c2ans: c2ans, c2next: c2next, c2back: c2back, card2: card2, c2edit: c2edit, c2flag: c2flag, c2more2: c2more2, c2ask: c2ask, c2sheet: c2sheet, c2act: c2act, afterLogin: afterLogin, home: home, hSearch: hSearch, hAddExam: hAddExam, examClose: examClose, examAdd: examAdd, tasks: tasks, logFile: logFile, planOpen: planOpen, planClose: planClose, planAdd: planAdd, timelineCard: timelineCard, login: login, doLogin: doLogin, guest: guest, read: read, account: account, rename: rename, about: about, clearData: clearData, logout: logout, examPick: examPick, examUnits: examUnits, examStart: examStart, pickAnswer: pickAnswer, submitExam: submitExam, subjects: subjects, subject: subject, lesson: lessonScreen, finish: finish, cardScreen: cardScreen, cardStep: cardStep, flag: flag, correct: correct, studio: studio, play: play, answer: answer, card: cardScreen };
   if (LS('v2_user')) { home(); if (window.maybeFollow) window.maybeFollow(); } else login();
   fbWatch();
 })();

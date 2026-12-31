@@ -34,6 +34,13 @@
     h += '<div class="lib-tabs">' + TABS.map(function (t) {
       return '<button class="lib-tab' + (TAB === t[0] ? ' on' : '') + '" onclick="YN.library(\'' + t[0] + '\')">' + t[1] + '</button>';
     }).join('') + '</div>';
+    if (TAB === 'book') {
+      var flt = libFilterNow();
+      var FIL = [['all', 'الكل'], ['new', 'لسه ما بدأتش'], ['started', 'بدأتها'], ['done', 'خلصتها']];
+      h += '<div class="lib-tabs" style="padding-top:0">' + FIL.map(function (f) {
+        return '<button class="lib-tab' + (flt === f[0] ? ' on' : '') + '" onclick="YN.libFilter(\'' + f[0] + '\')">' + f[1] + '</button>';
+      }).join('') + '</div>';
+    }
     h += '<div id="libBody">' + body() + '</div>';
     APP.innerHTML = h;
     window.scrollTo(0, 0);
@@ -52,6 +59,8 @@
       var srt = (function () { try { return localStorage.getItem('v2_libsort') || 'def'; } catch (e) { return 'def'; } })();
       if (srt === 'name') order.sort(function (a, b) { return String(s[a].ar || s[a].n).localeCompare(String(s[b].ar || s[b].n), 'ar'); });
       if (srt === 'prog') order.sort(function (a, b) { var ta = lessonsOf(s[a]) || 1, tb = lessonsOf(s[b]) || 1; return (doneIn(a) / ta) - (doneIn(b) / tb); });
+      var lf = libFilterNow();
+      if (lf !== 'all') order = order.filter(function (i) { var t = lessonsOf(s[i]), dn = doneIn(i); return lf === 'done' ? (t > 0 && dn >= t) : lf === 'started' ? (dn > 0 && dn < t) : dn === 0; });
       var rows = order.map(function (i) { var sub = s[i];
         var tot = lessonsOf(sub), dn = doneIn(i);
         return '<div class="lib-sub" onclick="YN.subject(' + i + ')"><span class="lib-sico">' + ic('book', 17) + '</span>' +
@@ -60,6 +69,7 @@
           '<span class="lib-sdone">' + dn + '/' + tot + '</span></div>';
       }).join('');
       if (!s.length) return empty('book', 'مكتبتك فاضية', 'ابدأ بأول مادة في منهجك', ['افتح منهجي', 'YN.subjects()']);
+      if (!order.length) return empty('book', 'مفيش مواد في الفلتر ده', 'غيّر الفلتر أو اختار «الكل»', ['الكل', 'YN.libFilter(\'all\')']);
       return '<div class="lib-list">' + rows + '</div>';
     }
     if (TAB === 'files') {
@@ -87,6 +97,9 @@
     }).join('') + '</div>';
   }
 
+  function libFilterNow() { try { return localStorage.getItem('v2_libfilter') || 'all'; } catch (e) { return 'all'; } }
+  function libFilter(v) { try { localStorage.setItem('v2_libfilter', v || 'all'); } catch (e) { } library(); }
+
   function libSearch(q) {
     var box = document.getElementById('libBody'); if (!box) return;
     q = (q || '').trim();
@@ -111,6 +124,7 @@
   window.YN = window.YN || {};
   window.YN.library = library;
   window.YN.libSearch = libSearch;
+  window.YN.libFilter = libFilter;
   window.YN.libUpload = libUpload;
   window.YN.libNewSubject = libNewSubject;
 })();

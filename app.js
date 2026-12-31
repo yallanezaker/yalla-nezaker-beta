@@ -1040,8 +1040,9 @@
     var st = JS('v2_set', {}); st[k] = v.trim(); LS('v2_set', JSON.stringify(st)); settings();
   }
   function googleLink() {
-    if (LS('v2_email')) return toast('حسابك مربوط بجوجل: ' + LS('v2_email'));
-    googleSignIn();
+    if (!LS('v2_email')) { googleSignIn(); return; }
+    if (!confirm('حسابك مربوط بجوجل: ' + LS('v2_email') + '\n\nالإيميل وكلمة المرور بيتغيروا من حساب جوجل نفسه، مش من البرنامج.\n\nأفتحلك صفحة حساب جوجل؟')) return;
+    window.open('https://myaccount.google.com/', '_blank', 'noopener');
   }
   function deleteAccount() {
     if (!confirm('حذف الحساب نهائي؟ كل بياناتك هتتمسح ومفيش رجوع.')) return;
